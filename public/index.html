@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0d12">
+  <meta name="description" content="ReForge Studio — odzyskiwanie plików, analiza kodu, makra i kompilowanie projektów.">
+  <title>ReForge Studio — pliki znów pod kontrolą</title>
+  <style>
+:root{color-scheme:dark;--bg:#0d0e13;--panel:#15161e;--line:#2b2d38;--text:#f5f2fb;--muted:#a19dac;--violet:#b69cff;--green:#a4e0bd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0d0e13;color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}.shell{max-width:1180px;margin:auto;padding:0 28px}.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:-.03em}.mark{width:42px;height:42px;border-radius:10px;background:#312544;border:1px solid #55436f;color:#e5d9ff;display:grid;place-items:center;font-size:23px}.brand small{display:block;color:#9e97ac;letter-spacing:.16em;font-size:9px;line-height:1.2}.navlinks{display:flex;gap:8px;color:#c3bfcb;font-size:14px}.navlinks a{padding:7px 11px;border-radius:8px;transition:background .2s,color .2s}.navlinks a:hover{color:white;background:#24232d}
+.hero{padding:104px 0 80px;display:grid;grid-template-columns:1.1fr .9fr;gap:54px;align-items:center}.badge{display:inline-flex;align-items:center;gap:9px;border:1px solid #4c4066;background:#201b2b;border-radius:100px;padding:6px 12px;color:#d2c4f4;font-size:12px}.dot{width:7px;height:7px;border-radius:9px;background:#a991ff}.hero h1{font-size:clamp(42px,6vw,70px);line-height:1.02;letter-spacing:-.065em;margin:24px 0 20px;max-width:720px}.hero h1 span{color:var(--violet)}.hero p{font-size:18px;color:#b5b1bf;max-width:600px;margin:0 0 30px}.actions{display:flex;gap:12px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 18px;border-radius:9px;border:1px solid #393743;background:#22212a;color:#eeeaf5;font:inherit;font-weight:700;cursor:pointer;transition:transform .18s ease,background .18s ease,border .18s ease}.button:hover{transform:translateY(-2px);background:#302d3a;border-color:#64557d}.button.primary{color:#1b1525;background:#c5afff;border-color:#c5afff}.button.primary:hover{background:#d4c4ff}
+.visual{position:relative;min-height:320px;display:grid;place-items:center}.orb{position:absolute;width:270px;height:270px;border-radius:50%;border:1px solid #514665;background:#191622}.window{position:relative;width:min(410px,100%);border:1px solid #393644;border-radius:12px;background:#17171f;box-shadow:0 28px 70px #0008;overflow:hidden;animation:float 5s ease-in-out infinite}.windowbar{height:42px;border-bottom:1px solid #2b2a34;display:flex;align-items:center;padding:0 14px;gap:7px}.windowbar i{width:7px;height:7px;border-radius:50%;background:#625c6d}.windowbar span{margin-left:7px;color:#aaa5b3;font-size:11px}.windowbody{padding:18px}.fake-line{height:9px;border-radius:8px;background:#2c2935;margin:12px 0}.fake-line.short{width:52%}.fake-line.purple{background:#9578ce;width:74%}.file{display:flex;align-items:center;gap:11px;padding:13px;margin-top:18px;border:1px solid #34313e;border-radius:9px;color:#e3def0;font-size:12px}.file b{font-size:19px;color:#c0aaff}.status{margin-left:auto;color:var(--green);font-size:10px}.ringlabel{position:absolute;right:5px;bottom:15px;border:1px solid #3a3547;background:#14141b;border-radius:8px;padding:10px 13px;color:#c8bfdc;font-size:11px}
+.section{padding:55px 0 76px;scroll-margin-top:22px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:26px}.eyebrow{font-size:11px;letter-spacing:.18em;color:#baa5f4;font-weight:800}.section h2{font-size:32px;letter-spacing:-.04em;margin:7px 0 0}.sectionhead p{max-width:430px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;transition:transform .18s ease,border-color .18s ease}.card:hover{transform:translateY(-3px);border-color:#514767}.icon{width:44px;height:44px;display:grid;place-items:center;border:1px solid #57486f;border-radius:10px;background:#292333;color:#dfd3ff;font-size:19px;transition:transform .2s}.card:hover .icon{transform:translateY(-2px)}.card h3{margin:17px 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:14px}.release{display:grid;grid-template-columns:1fr auto;align-items:center;gap:26px;background:#15151d;border:1px solid #34313f;border-radius:12px;padding:28px}.release h2{margin:6px 0;font-size:24px}.release p{margin:0;color:var(--muted)}.release .button{white-space:nowrap}.version{display:inline-block;padding:3px 8px;border-radius:6px;background:#282237;color:#c7b5ff;font-size:11px;font-weight:800}.foot{border-top:1px solid #ffffff14;padding:24px 0 38px;color:#85818e;font-size:12px;display:flex;justify-content:space-between;gap:20px}.update-panel{background:#15161e;border:1px solid var(--line);border-radius:12px;padding:24px}.integrity{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.integrity code{display:block;overflow-wrap:anywhere;color:#c6b7ec;font:12px/1.7 ui-monospace,monospace}.verify-status{font-size:13px;color:#c6b7ec;margin:10px 0}.verify-status.success{color:#a4e0bd}.verify-status.error{color:#ffb5b7}.updates-list{display:grid;gap:12px;margin-top:18px}.update-entry{border:1px solid var(--line);border-radius:10px;padding:17px;background:#121319}.update-entry p{margin:5px 0;color:var(--muted);font-size:14px}.js-motion .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease;transition-delay:var(--reveal-delay,0ms)}.js-motion .reveal.is-visible{opacity:1;transform:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@media(max-width:850px){.hero{grid-template-columns:1fr;padding:70px 0 50px;gap:18px}.visual{min-height:290px}.grid{grid-template-columns:1fr 1fr}.sectionhead{display:block}.sectionhead p{margin-top:12px}}@media(max-width:580px){.shell{padding:0 18px}.nav{align-items:flex-start;padding-top:13px;gap:9px}.navlinks{gap:2px;font-size:11px;flex-wrap:wrap;justify-content:flex-end}.navlinks a{padding:5px 7px}.hero h1{font-size:45px}.hero p{font-size:16px}.visual{min-height:260px}.orb{width:220px;height:220px}.grid{grid-template-columns:1fr}.release{grid-template-columns:1fr}.release .button{width:100%}.foot{display:block}.foot span{display:block;margin-top:6px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <header class="shell nav">
+    <a class="brand" href="#top" aria-label="ReForge Studio — strona główna"><span class="mark">✦</span><span>ReForge<small>STUDIO</small></span></a>
+    <nav class="navlinks"><a href="#mozliwosci">Funkcje</a><a href="#aktualizacje">Aktualizacje</a><a href="#wydanie">Pobierz</a></nav>
+  </header>
+  <main id="top" class="shell">
+    <section class="hero">
+      <div>
+        <div class="badge"><span class="dot"></span><span id="releaseBadge">ReForge Studio · wersja 1.0.4</span></div>
+        <h1>Pliki znów<br><span>pod kontrolą.</span></h1>
+        <p>Analizuj pliki, odzyskuj dostępne źródła, zarządzaj makrami i buduj aplikacje. ReForge jest całkowicie darmowy — bez konta i kodów.</p>
+        <div class="actions">
+          <a class="button primary" id="appimageLink" download>Pobierz AppImage <span>↓</span></a>
+          <a class="button" href="#mozliwosci">Poznaj możliwości <span>↘</span></a>
+        </div>
+        <div class="fine">AppImage dla Linux x86_64 · wydanie 1.0.4</div>
+      </div>
+      <div class="visual" aria-label="Podgląd panelu ReForge Studio">
+        <div class="orb"></div>
+        <div class="window">
+          <div class="windowbar"><i></i><i></i><i></i><span>ReForge Studio · odzyskiwanie</span></div>
+          <div class="windowbody"><div class="eyebrow">ANALIZA PLIKU</div><div class="fake-line short"></div><div class="fake-line purple"></div><div class="file"><b>◇</b><span>macroforge.AppImage<br><small style="color:#918d9b">SquashFS · Python 3.12</small></span><span class="status">Gotowe</span></div><div class="fake-line" style="width:89%;margin-top:22px"></div><div class="fake-line short"></div></div>
+        </div>
+        <div class="ringlabel">Odzyskane pliki <strong>·</strong> nowy build</div>
+      </div>
+    </section>
+    <section class="section" id="mozliwosci">
+      <div class="sectionhead"><div><div class="eyebrow">JEDEN WARSZTAT</div><h2>Od analizy do gotowego projektu</h2></div><p>ReForge pokazuje, co odzyskał bezpośrednio, a co wymaga rekonstrukcji lub dodatkowych narzędzi.</p></div>
+      <div class="grid">
+        <article class="card"><div class="icon">⌕</div><h3>Odzyskiwanie</h3><p>Analizuj JAR, EXE, AppImage i archiwa. Rozpakuj zasoby i zobacz dostępne elementy.</p></article>
+        <article class="card"><div class="icon">⌘</div><h3>Makra</h3><p>Edytor, kreator wizualny, monitor i awaryjny stop. Uruchomienie skryptu wymaga potwierdzenia.</p></article>
+        <article class="card"><div class="icon">↗</div><h3>Kompilator</h3><p>Buduj aplikacje Python, Java, C i C++ z dostępnego kodu źródłowego.</p></article>
+        <article class="card"><div class="icon">✓</div><h3>Bez opłat</h3><p>Wszystkie funkcje ReForge są dostępne bez subskrypcji, konta ani kodów aktywacyjnych.</p></article>
+        <article class="card"><div class="icon">↻</div><h3>Aktualizacje z pliku</h3><p>Podpis i hashe paczki są weryfikowane przed instalacją. Aktualizowane pliki dostają kopię zapasową.</p></article>
+        <article class="card"><div class="icon">◇</div><h3>Bez konta</h3><p>Uruchom aplikację od razu. Nie trzeba rejestracji, logowania ani aktywacji.</p></article>
+      </div>
+    </section>
+    <section class="section" id="wydanie">
+      <div class="release"><div><div class="eyebrow">NAJNOWSZE WYDANIE</div><h2>ReForge Studio <span class="version" id="version">1.0.4</span></h2><p id="releaseNotes">Wydanie 1.0.4 · podpis Ed25519 · AppImage Linux x86_64</p></div><a class="button primary" id="releaseAppimageLink" download>Pobierz AppImage <span>↓</span></a></div>
+    </section>
+    <section class="section" id="aktualizacje">
+      <div class="sectionhead"><div><div class="eyebrow">AKTUALIZACJE</div><h2>Wydania ReForge Studio</h2></div><p>Strona pobiera podpisany manifest najnowszego wydania. Pobieranie pozostaje dostępne pod stałym adresem.</p></div>
+      <div class="update-panel">
+        <div><span class="version" id="updatesVersion">1.0.4</span> <strong id="updatesDate">Weryfikuję wydanie…</strong></div>
+        <div id="updatesNotes"></div>
+        <p id="signatureStatus" class="verify-status">Weryfikuję podpis wydania…</p>
+        <div class="integrity"><strong>SHA-256 AppImage</strong><code id="releaseSha">Ładowanie manifestu…</code>
+          <label class="field">Sprawdź pobrany plik lokalnie<input id="verifyFile" type="file" accept=".AppImage,application/octet-stream"></label>
+          <button id="verifyFileButton" class="button" type="button">Sprawdź sumę pliku</button>
+          <p id="fileVerifyStatus" class="verify-status" aria-live="polite">Plik jest sprawdzany wyłącznie w tej przeglądarce; nie jest wysyłany na serwer.</p>
+        </div>
+        <div class="updates-list" id="updatesHistory"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell foot"><span>© <span id="year"></span> ReForge Studio</span><span>ReForge Studio jest bezpłatny. Aktualizacje aplikacji są podpisane.</span></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reducedMotion&&'IntersectionObserver'in window){document.documentElement.classList.add('js-motion');const items=document.querySelectorAll('.sectionhead,.card,.release,.update-panel,.update-entry');items.forEach((e,i)=>{e.classList.add('reveal');e.style.setProperty('--reveal-delay',`${(i%3)*70}ms`)});const o=new IntersectionObserver((es,obs)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');obs.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});items.forEach(e=>o.observe(e))}
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:reducedMotion?'auto':'smooth',block:'start'});history.replaceState(null,'',a.getAttribute('href'))}));
+    const RELEASE_PUBLIC_KEY_B64='6No0dOp/qsWlKlaXoXpPmw606o2nGvwO3nrFi7cV+sc=';let verifiedManifest=null;
+    function canonical(v){if(Array.isArray(v))return`[${v.map(canonical).join(',')}]`;if(v&&typeof v==='object')return`{${Object.keys(v).sort().map(k=>`${JSON.stringify(k)}:${canonical(v[k])}`).join(',')}}`;return JSON.stringify(v)}
+    function fromB64(v){return Uint8Array.from(atob(v),c=>c.charCodeAt(0))}function escapeHtml(v){const e=document.createElement('span');e.textContent=String(v);return e.innerHTML}
+    async function verifyEnvelope(e){if(!crypto?.subtle||!e?.manifest||!e?.signature_b64)throw new Error('Brak WebCrypto lub podpisu.');const k=await crypto.subtle.importKey('raw',fromB64(RELEASE_PUBLIC_KEY_B64),{name:'Ed25519'},false,['verify']);if(!await crypto.subtle.verify({name:'Ed25519'},k,fromB64(e.signature_b64),new TextEncoder().encode(canonical(e.manifest))))throw new Error('Podpis wydania jest nieprawidłowy.');return e.manifest}
+    const sig=document.getElementById('signatureStatus');
+    fetch('latest.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(async data=>{if(!data)throw new Error('Nie można pobrać latest.json.');const m=await verifyEnvelope(data);if(!/^\d+\.\d+\.\d+$/.test(m.version)||m.appimage_download!=='downloads/ReForge-Studio-latest-x86_64.AppImage')throw new Error('Nieprawidłowe metadane wydania.');verifiedManifest=m;document.getElementById('version').textContent=m.version;document.getElementById('updatesVersion').textContent=m.version;document.getElementById('releaseBadge').textContent=`ReForge Studio · wersja ${m.version}`;document.getElementById('appimageLink').href=m.appimage_download;document.getElementById('releaseAppimageLink').href=m.appimage_download;document.getElementById('releaseSha').textContent=m.sha256;document.getElementById('updatesDate').textContent=new Date(m.published_at).toLocaleDateString('pl-PL');if(Array.isArray(m.release_notes)){document.getElementById('releaseNotes').textContent=m.release_notes.join(' · ');document.getElementById('updatesNotes').innerHTML=`<p>${m.release_notes.map(x=>`<span>• ${escapeHtml(x)}</span>`).join('<br>')}</p>`}sig.textContent='Podpis wydania poprawny · plik niezmieniony od podpisania.';sig.classList.add('success');const res=await fetch('updates.json',{cache:'no-store'});if(res.ok){const h=await res.json(),list=document.getElementById('updatesHistory');for(const e of(h.releases||[]))try{const old=await verifyEnvelope(e),item=document.createElement('article');item.className='update-entry';item.innerHTML=`<strong>ReForge Studio ${escapeHtml(old.version)}</strong><p>${new Date(old.published_at).toLocaleDateString('pl-PL')} · podpis zweryfikowany</p>`;list.append(item)}catch{/* unsigned history omitted */}}}).catch(err=>{sig.textContent=`Nie można potwierdzić wydania: ${err.message}`;sig.classList.add('error');document.getElementById('releaseSha').textContent='Brak zaufanego manifestu';document.getElementById('appimageLink').removeAttribute('href');document.getElementById('releaseAppimageLink').removeAttribute('href')});
+    document.getElementById('verifyFileButton').addEventListener('click',async()=>{const s=document.getElementById('fileVerifyStatus'),f=document.getElementById('verifyFile').files[0];if(!verifiedManifest){s.textContent='Najpierw zweryfikuj podpis manifestu.';s.className='verify-status error';return}if(!f){s.textContent='Wybierz pobrany plik AppImage.';s.className='verify-status error';return}s.textContent='Obliczam SHA-256 lokalnie…';s.className='verify-status';try{const d=await crypto.subtle.digest('SHA-256',await f.arrayBuffer()),h=Array.from(new Uint8Array(d),b=>b.toString(16).padStart(2,'0')).join(''),ok=h===verifiedManifest.sha256.toLowerCase();s.textContent=ok?'Suma SHA-256 jest zgodna z podpisanym wydaniem.':'Suma SHA-256 nie pasuje. Nie uruchamiaj tego pliku.';s.className=`verify-status ${ok?'success':'error'}`}catch{s.textContent='Nie udało się obliczyć sumy SHA-256.';s.className='verify-status error'}});
+  </script>
+</body>
+</html>
