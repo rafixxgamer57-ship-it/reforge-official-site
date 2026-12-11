@@ -3,6 +3,11 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      appimage_url:
+        description: Temporary HTTPS URL for the AppImage (initial deployment only)
+        required: false
+        type: string
 permissions:
   contents: read
   pages: write
@@ -21,17 +26,36 @@ jobs:
         uses: actions/checkout@v5
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
-      - name: Download the published AppImage
+      - name: Fetch the matching AppImage
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
+          APPIMAGE_URL: ${{ github.event.inputs.appimage_url }}
         run: |
           mkdir -p public/downloads
-          if [ -z "$RELEASE_TAG" ]; then
-            RELEASE_TAG="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"
+          if [ -n "$RELEASE_TAG" ]; then
+            gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+              --pattern 'ReForge-Studio-latest-x86_64.AppImage' --dir public/downloads
+          elif [ -n "$APPIMAGE_URL" ]; then
+            python3 - "$APPIMAGE_URL" <<'PYURL'
+          import sys
+          from urllib.parse import urlparse
+          u=urlparse(sys.argv[1])
+          if u.scheme != "https" or not u.hostname or not (u.hostname.endswith(".trycloudflare.com") or u.hostname == "github.com"):
+              raise SystemExit("Use a trusted HTTPS AppImage URL.")
+          PYURL
+            curl --fail --location --retry 3 "$APPIMAGE_URL" \
+              --output public/downloads/ReForge-Studio-latest-x86_64.AppImage
+          else
+            echo "Provide an AppImage URL or publish a release with the stable asset." >&2
+            exit 1
           fi
-          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
-            --pattern 'ReForge-Studio-latest-x86_64.AppImage' --dir public/downloads
+          expected="$(python3 -c 'import json; print(json.load(open("public/latest.json"))["manifest"]["sha256"])')"
+          actual="$(sha256sum public/downloads/ReForge-Studio-latest-x86_64.AppImage | cut -d' ' -f1)"
+          if [ "$expected" != "$actual" ]; then
+            echo "The AppImage does not match the signed release manifest." >&2
+            exit 1
+          fi
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v5
         with:
