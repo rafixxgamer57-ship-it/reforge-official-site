@@ -1,0 +1,17 @@
+{
+  "manifest": {
+    "app": "ReForge Studio",
+    "version": "1.0.4",
+    "channel": "stable",
+    "platform": "linux-x86_64",
+    "published_at": "2026-12-10T21:50:33+00:00",
+    "appimage_download": "downloads/ReForge-Studio-latest-x86_64.AppImage",
+    "sha256": "a2e23201af9d393ebeabba46652b935b232977f5810223f95e062a2576c73de2",
+    "release_notes": [
+      "Wszystkie funkcje są bezpłatne; usunięto konta, kody i blokady Premium.",
+      "Usunięto Liquid Glass i uproszczono ikony aplikacji.",
+      "Zaktualizowano stronę pobierania i podpisane wydanie do 1.0.4."
+    ]
+  },
+  "signature_b64": "5Szk0p4XNNleY3OXwuk/srE6UpoMOMFfjwhNgFccjetdIrwYsswK0fbWJNnf4UbS0+Grm6mY/ETrM0aT8K99Aw=="
+}
